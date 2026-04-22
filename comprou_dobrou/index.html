@@ -1,0 +1,917 @@
+<!-- =====================================================================
+     BIOBONE – COMPROU DOBROU  |  snippet embutível (sem documento HTML)
+     ===================================================================== -->
+
+<!-- ▼▼▼  CONFIGURAÇÃO DO TIMER — altere apenas esta linha  ▼▼▼ -->
+<script>var BB_EXPIRES = '2026-04-30T23:59:59';</script>
+<!-- ▲▲▲ ––––––––––––––––––––––––––––––––––––––––––––––––– ▲▲▲ -->
+
+<!-- Fontes & ícones (idempotente se já carregados pelo site pai) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+<style>
+  /* ===================================================================
+     TODOS OS SELETORES PREFIXADOS COM #bb-cd
+     para não vazar no site pai nem ser sobrescrito por ele.
+     =================================================================== */
+
+  /* ===== RESET & TOKENS (escopados) ===== */
+  #bb-cd *, #bb-cd *::before, #bb-cd *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  #bb-cd {
+    --verde-escuro: #1B3A2D;
+    --verde-medio:  #2E6B46;
+    --lima:         #C8DE3A;
+    --creme:        #F5EDD8;
+    --laranja:      #E87C2B;
+    --branco:       #FFFFFF;
+    --f-titulo:     'Montserrat', sans-serif;
+    --f-corpo:      'Open Sans', sans-serif;
+    font-family: var(--f-corpo);
+    color: var(--verde-escuro);
+    overflow-x: hidden;
+    display: block;
+  }
+
+  #bb-cd img { max-width: 100%; height: auto; display: block; }
+
+  /* ===== CTA BUTTON ===== */
+  #bb-cd .btn-cta {
+    display: inline-block;
+    background: var(--lima);
+    color: var(--verde-escuro);
+    font-family: var(--f-titulo);
+    font-weight: 900;
+    font-size: 1rem;
+    text-decoration: none;
+    padding: 1rem 1.75rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 4px 18px rgba(200, 222, 58, 0.45);
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    line-height: 1.3;
+  }
+  #bb-cd .btn-cta:hover, #bb-cd .btn-cta:focus {
+    background: #d8ee4a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(200, 222, 58, 0.55);
+    outline: 2px solid var(--verde-escuro);
+    outline-offset: 2px;
+  }
+  #bb-cd .btn-cta:active { transform: translateY(0); }
+
+  #bb-cd .cta-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.75rem;
+  }
+
+  /* ===== ANNOUNCE BAR ===== */
+  #bb-cd .announce-bar {
+    background: var(--laranja);
+    color: var(--branco);
+    text-align: center;
+    padding: 0.65rem 1rem;
+    font-family: var(--f-titulo);
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ===== HERO ===== */
+  #bb-cd .hero {
+    background: var(--verde-escuro);
+    color: var(--branco);
+    padding: 1.75rem 1.5rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  #bb-cd .hero-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+  }
+  #bb-cd .hero-logo img { height: 52px; width: auto; }
+  #bb-cd .hero-badge {
+    display: inline-block;
+    background: var(--lima);
+    color: var(--verde-escuro);
+    font-family: var(--f-titulo);
+    font-weight: 900;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+  }
+  #bb-cd .hero h1 {
+    font-family: var(--f-titulo);
+    font-weight: 900;
+    font-size: clamp(2rem, 7vw, 3.8rem);
+    line-height: 1.03;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  #bb-cd .hero h1 em { font-style: normal; color: var(--lima); }
+  #bb-cd .hero-sub {
+    font-size: clamp(1.1rem, 3.5vw, 1.45rem);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+  }
+  #bb-cd .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  #bb-cd .hero-pill {
+    background: rgba(200, 222, 58, 0.14);
+    border: 1px solid rgba(200, 222, 58, 0.4);
+    color: var(--lima);
+    font-family: var(--f-titulo);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 50px;
+  }
+  #bb-cd .hero-img-wrap {
+    position: relative;
+    max-width: 340px;
+    margin: 0 auto 2rem;
+  }
+  #bb-cd .hero-img-wrap img {
+    border-radius: 18px;
+    filter: drop-shadow(0 10px 36px rgba(0, 0, 0, 0.35));
+  }
+  #bb-cd .hero-badge-img {
+    position: absolute;
+    top: -14px; right: -10px;
+    background: var(--laranja);
+    color: var(--branco);
+    font-family: var(--f-titulo);
+    font-weight: 900;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    line-height: 1.2;
+    padding: 0.55rem 0.75rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(232, 124, 43, 0.5);
+  }
+
+  /* ===== SECTIONS BASE ===== */
+  #bb-cd section { padding: 3.75rem 1.5rem; }
+  #bb-cd .section-label {
+    font-family: var(--f-titulo);
+    font-weight: 800;
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    color: var(--laranja);
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+  #bb-cd .section-title {
+    font-family: var(--f-titulo);
+    font-weight: 900;
+    font-size: clamp(1.65rem, 5vw, 2.6rem);
+    line-height: 1.08;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  #bb-cd .section-title em { font-style: normal; color: var(--laranja); }
+  #bb-cd .section-desc {
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #3a5a4a;
+    max-width: 540px;
+    margin: 0 auto 2rem;
+  }
+
+  /* ===== PROBLEM ===== */
+  #bb-cd .sec-problem { background: var(--verde-escuro); color: var(--branco); }
+  #bb-cd .sec-problem .section-title { color: var(--branco); }
+  #bb-cd .sec-problem .section-title em { color: var(--lima); }
+  #bb-cd .sec-problem .section-label { color: var(--lima); }
+  #bb-cd .problem-intro {
+    text-align: center;
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.65;
+    max-width: 440px;
+    margin: 0 auto 1.75rem;
+  }
+  #bb-cd .problem-intro strong { color: var(--lima); }
+  #bb-cd .problem-list {
+    list-style: none;
+    max-width: 420px;
+    margin: 0 auto 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  #bb-cd .problem-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.07);
+    border-left: 3px solid var(--laranja);
+    border-radius: 0 12px 12px 0;
+    padding: 0.9rem 1rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  #bb-cd .problem-list li span { font-size: 1.25rem; flex-shrink: 0; }
+  #bb-cd .problem-alert {
+    background: var(--laranja);
+    color: var(--branco);
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    font-family: var(--f-titulo);
+    font-weight: 800;
+    font-size: 1.1rem;
+    max-width: 440px;
+    margin: 0 auto 2rem;
+    line-height: 1.4;
+  }
+
+  /* ===== BENEFITS ===== */
+  #bb-cd .sec-benefits { background: var(--creme); }
+  #bb-cd .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    max-width: 540px;
+    margin: 0 auto 2.25rem;
+  }
+  #bb-cd .benefit-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: var(--branco);
+    border-radius: 16px;
+    padding: 1.1rem 1.25rem;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06);
+  }
+  #bb-cd .benefit-icon {
+    width: 46px; height: 46px;
+    background: var(--verde-escuro);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    color: var(--lima);
+    flex-shrink: 0;
+  }
+  #bb-cd .benefit-text h3 {
+    font-family: var(--f-titulo);
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--verde-escuro);
+    margin-bottom: 0.2rem;
+  }
+  #bb-cd .benefit-text p { font-size: 0.83rem; color: #4a6a5a; line-height: 1.5; }
+  #bb-cd .product-showcase {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  #bb-cd .product-showcase img {
+    height: 130px;
+    width: auto;
+    border-radius: 14px;
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.13));
+    transition: transform 0.25s;
+  }
+  #bb-cd .product-showcase img:hover { transform: scale(1.06); }
+
+  /* ===== BRAND ===== */
+  #bb-cd .sec-brand { background: var(--verde-medio); color: var(--branco); text-align: center; }
+  #bb-cd .sec-brand .section-title { color: var(--branco); }
+  #bb-cd .sec-brand .section-title em { color: var(--lima); }
+  #bb-cd .sec-brand .section-label { color: var(--lima); }
+  #bb-cd .brand-desc {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 500px;
+    margin: 0 auto 1.5rem;
+  }
+  #bb-cd .brand-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  #bb-cd .brand-tag {
+    background: rgba(200, 222, 58, 0.18);
+    border: 1px solid rgba(200, 222, 58, 0.45);
+    color: var(--lima);
+    font-family: var(--f-titulo);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+  }
+
+  /* ===== PRODUCTS ===== */
+  #bb-cd .sec-products { background: var(--branco); }
+  #bb-cd .products-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    max-width: 560px;
+    margin: 0 auto 2rem;
+  }
+  #bb-cd .product-card {
+    background: var(--creme);
+    border-radius: 16px;
+    padding: 1.25rem 0.9rem;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+  #bb-cd .product-card:hover { border-color: var(--lima); transform: translateY(-3px); }
+  #bb-cd .product-card.destaque { border-color: var(--laranja); }
+  #bb-cd .product-card.destaque::before {
+    content: 'O MAIS BRABO';
+    position: absolute;
+    top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--laranja);
+    color: var(--branco);
+    font-family: var(--f-titulo);
+    font-weight: 900;
+    font-size: 0.62rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 50px;
+    white-space: nowrap;
+    letter-spacing: 0.08em;
+  }
+  #bb-cd .product-card .p-emoji { font-size: 1.3rem; margin-bottom: 0.5rem; }
+  #bb-cd .product-card img {
+    height: 105px;
+    width: auto;
+    margin: 0 auto 0.65rem;
+    object-fit: contain;
+  }
+  #bb-cd .product-card h3 {
+    font-family: var(--f-titulo);
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: var(--verde-escuro);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  #bb-cd .product-card p { font-size: 0.75rem; color: #5a7a6a; line-height: 1.4; }
+  #bb-cd .promo-callout {
+    text-align: center;
+    font-family: var(--f-titulo);
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: var(--laranja);
+    margin-bottom: 1.75rem;
+    letter-spacing: 0.02em;
+  }
+
+  /* ===== URGENCY ===== */
+  #bb-cd .sec-urgency { background: var(--verde-escuro); color: var(--branco); text-align: center; }
+  #bb-cd .sec-urgency .section-title { color: var(--branco); }
+  #bb-cd .sec-urgency .section-title em { color: var(--lima); }
+  #bb-cd .timer-wrap { margin: 0 auto 2.25rem; }
+  #bb-cd .timer-label {
+    font-family: var(--f-titulo);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--laranja);
+    margin-bottom: 0.85rem;
+  }
+  #bb-cd .timer { display: flex; gap: 0.65rem; justify-content: center; align-items: flex-start; }
+  #bb-cd .timer-block {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(200, 222, 58, 0.3);
+    border-radius: 12px;
+    padding: 0.75rem 0.9rem;
+    min-width: 72px;
+    text-align: center;
+  }
+  #bb-cd .timer-num {
+    font-family: var(--f-titulo);
+    font-weight: 900;
+    font-size: 2.1rem;
+    color: var(--lima);
+    line-height: 1;
+    display: block;
+  }
+  #bb-cd .timer-unit {
+    font-size: 0.63rem;
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    display: block;
+    margin-top: 0.3rem;
+  }
+  #bb-cd .timer-sep {
+    font-family: var(--f-titulo);
+    font-weight: 900;
+    font-size: 2.1rem;
+    color: var(--lima);
+    line-height: 1;
+    padding-top: 0.75rem;
+  }
+  #bb-cd .urgency-box {
+    background: rgba(232, 124, 43, 0.14);
+    border: 2px solid var(--laranja);
+    border-radius: 16px;
+    padding: 1.5rem;
+    max-width: 460px;
+    margin: 0 auto 2rem;
+  }
+  #bb-cd .urgency-box p { font-size: 0.95rem; color: rgba(255, 255, 255, 0.85); line-height: 1.65; }
+  #bb-cd .urgency-box strong { color: var(--lima); }
+
+  /* ===== STICKY CTA ===== */
+  #bb-cd .sticky-cta {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--verde-escuro);
+    padding: 0.9rem 1rem;
+    z-index: 200;
+    box-shadow: 0 -4px 28px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+  }
+  #bb-cd .sticky-cta .btn-cta { max-width: 100%; }
+
+  /* ===== ANIMATIONS ===== */
+  #bb-cd .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  #bb-cd .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (min-width: 768px) {
+    #bb-cd section { padding: 5rem 2.5rem; }
+    #bb-cd .hero { padding: 2.25rem 2.5rem 5rem; }
+    #bb-cd .hero-img-wrap { max-width: 400px; }
+    #bb-cd .btn-cta { font-size: 1.1rem; padding: 1.15rem 2.5rem; }
+    #bb-cd .benefits-grid { grid-template-columns: 1fr 1fr; max-width: 700px; }
+    #bb-cd .products-grid { grid-template-columns: repeat(4, 1fr); max-width: 720px; }
+    #bb-cd .sticky-cta { display: none; }
+  }
+
+  /* ===== DESKTOP COMPACTO ===== */
+  @media (min-width: 1024px) {
+    #bb-cd section { padding: 3rem 4rem; }
+    #bb-cd .section-title { font-size: clamp(1.5rem, 2.5vw, 2.2rem); }
+
+    #bb-cd .hero { padding: 2rem 4rem 3.5rem; text-align: left; }
+    #bb-cd .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    #bb-cd .hero-content { flex: 1; max-width: 520px; }
+    #bb-cd .hero-logo { justify-content: flex-start; margin-bottom: 1.25rem; }
+    #bb-cd .hero-logo img { height: 44px; }
+    #bb-cd .hero h1 { font-size: clamp(2.2rem, 3.5vw, 3.2rem); }
+    #bb-cd .hero-pills { justify-content: flex-start; }
+    #bb-cd .hero-img-wrap { flex-shrink: 0; max-width: 320px; margin: 0; }
+    #bb-cd .hero .cta-wrap { justify-content: flex-start; }
+    #bb-cd .btn-cta { max-width: 420px; font-size: 1rem; padding: 0.9rem 2rem; }
+
+    #bb-cd .sec-problem { padding: 3rem 4rem; }
+    #bb-cd .problem-inner { display: flex; align-items: flex-start; gap: 3rem; max-width: 900px; margin: 0 auto; }
+    #bb-cd .problem-left { flex: 1; }
+    #bb-cd .problem-right { flex: 1; }
+    #bb-cd .problem-left .section-label,
+    #bb-cd .problem-left .section-title { text-align: left; }
+    #bb-cd .problem-intro { text-align: left; margin: 0 0 1.5rem; max-width: none; }
+    #bb-cd .problem-alert { margin: 0 0 1.5rem; }
+    #bb-cd .sec-problem .cta-wrap { justify-content: flex-start; }
+
+    #bb-cd .sec-benefits .benefits-inner { max-width: 960px; margin: 0 auto; }
+    #bb-cd .benefits-grid { grid-template-columns: repeat(4, 1fr); max-width: none; gap: 0.85rem; }
+    #bb-cd .benefit-card { padding: 0.9rem 1rem; }
+    #bb-cd .benefit-icon { width: 38px; height: 38px; font-size: 1rem; }
+    #bb-cd .product-showcase img { height: 110px; }
+    #bb-cd .sec-benefits .cta-wrap { justify-content: center; }
+
+    #bb-cd .sec-brand { padding: 2.5rem 4rem; }
+    #bb-cd .brand-inner { max-width: 800px; margin: 0 auto; }
+
+    #bb-cd .sec-products { padding: 3rem 4rem; }
+    #bb-cd .products-inner { max-width: 960px; margin: 0 auto; }
+    #bb-cd .products-grid { max-width: none; gap: 1rem; }
+    #bb-cd .product-card img { height: 90px; }
+
+    #bb-cd .sec-urgency { padding: 3rem 4rem; }
+    #bb-cd .urgency-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4rem;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    #bb-cd .urgency-inner .timer-wrap { margin: 0; flex-shrink: 0; text-align: center; }
+    #bb-cd .urgency-right { flex: 1; max-width: 480px; }
+    #bb-cd .urgency-inner .section-title { text-align: left; }
+    #bb-cd .urgency-inner .cta-wrap { justify-content: flex-start; }
+  }
+
+  @media (min-width: 1200px) {
+    #bb-cd .hero h1 { font-size: 3.4rem; }
+    #bb-cd section { padding: 3rem 6rem; }
+    #bb-cd .hero { padding: 2rem 6rem 3.5rem; }
+  }
+</style>
+<div id="bb-cd">
+
+  <!-- ======================== ANNOUNCE BAR ======================== -->
+  <div class="announce-bar" role="note">
+    🔥 COMPROU DOBROU — Leve 1 e ganhe mais 1 &nbsp;|&nbsp; Estoque limitado!
+  </div>
+
+  <!-- ======================== HERO ======================== -->
+  <div class="hero" role="banner">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <span class="hero-badge">⚡ Oferta exclusiva</span>
+
+          <h1 id="hero-title">
+            ISSO AQUI É PRA<br>
+            <em>CACHORRO DE VERDADE</em>
+          </h1>
+
+          <p class="hero-sub">Comprou, dobrou.<br>Sem pegadinha.</p>
+
+          <div class="hero-pills" role="list">
+            <span class="hero-pill" role="listitem">🌿 Natural</span>
+            <span class="hero-pill" role="listitem">💪 Ultra resistente</span>
+            <span class="hero-pill" role="listitem">🚫 Zero plástico vagabundo</span>
+          </div>
+
+          <div class="cta-wrap">
+            <a
+              href="https://wa.me/5511999999999?text=Quero+aproveitar+o+Comprou+Dobrou!"
+              class="btn-cta"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Aproveitar promoção Comprou Dobrou via WhatsApp"
+            >
+              👉 QUERO APROVEITAR O COMPROU DOBROU
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-img-wrap">
+          <img
+            src="images/WhatsApp Image 2026-03-22 at 17.41.26-80.jpeg"
+            alt="Ossão Gigante Laranja Biobone — mordedor natural ultra resistente"
+            width="340" height="340"
+          >
+          <div class="hero-badge-img" aria-label="Promoção: Leve 2 pelo preço de 1">
+            LEVE 2<br>PELO PREÇO<br>DE 1
+          </div>
+        </div>
+      </div>
+  </div><!-- /.hero -->
+
+    <!-- ======================== PROBLEM ======================== -->
+    <section class="sec-problem fade-in" aria-labelledby="problem-title">
+      <div class="problem-inner">
+        <div class="problem-left">
+          <p class="section-label">⚠️ Atenção, tutor</p>
+          <h2 class="section-title" id="problem-title">
+            SEU CACHORRO<br>
+            <em>NÃO ESTÁ ERRADO…</em>
+          </h2>
+          <p class="problem-intro">
+            Ele precisa roer. <strong>É instinto.</strong><br>
+            O problema é quando você não dá a opção certa:
+          </p>
+        </div>
+        <div class="problem-right">
+          <ul class="problem-list" aria-label="Consequências de não oferecer o mordedor certo">
+            <li><span aria-hidden="true">🛋️</span> Destrói sua casa</li>
+            <li><span aria-hidden="true">😰</span> Fica ansioso e agitado</li>
+            <li><span aria-hidden="true">😒</span> Perde interesse rápido em brinquedos comuns</li>
+          </ul>
+
+          <div class="problem-alert" role="alert">
+            💥 Mordedor fraco não resolve nada.
+          </div>
+
+          <div class="cta-wrap">
+            <a
+              href="https://wa.me/5511999999999?text=Quero+aproveitar+o+Comprou+Dobrou!"
+              class="btn-cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              👉 RESOLVA ISSO HOJE — PEGAR MINHA OFERTA AGORA
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== BENEFITS ======================== -->
+    <section class="sec-benefits fade-in" aria-labelledby="benefits-title">
+      <div class="benefits-inner">
+        <p class="section-label">🌎 Feito pra aguentar</p>
+        <h2 class="section-title" id="benefits-title">
+          AQUI É<br>
+          <em>OUTRA HISTÓRIA</em>
+        </h2>
+        <p class="section-desc">
+          Ingredientes de verdade, resistência de verdade.<br>
+          Testa com seu cachorro e vê a diferença no primeiro uso.
+        </p>
+
+        <div class="benefits-grid" style="display:none">
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">🌿</div>
+            <div class="benefit-text">
+              <h3>Base Vegetal</h3>
+              <p>Cana ou madeira — origem natural, sem aditivos artificiais</p>
+            </div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">💪</div>
+            <div class="benefit-text">
+              <h3>Textura Real</h3>
+              <p>Satisfaz de verdade — dura MUITO mais que brinquedo comum</p>
+            </div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">🚫</div>
+            <div class="benefit-text">
+              <h3>Zero Plástico</h3>
+              <p>Sem conservantes, sem produtos químicos, sem frescura</p>
+            </div>
+          </div>
+          <div class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true">🦴</div>
+            <div class="benefit-text">
+              <h3>Satisfação Real</h3>
+              <p>Reduz ansiedade e comportamento destrutivo na prática</p>
+            </div>
+          </div>
+        </div>
+
+        
+
+        <div class="cta-wrap">
+          <a
+            href="https://wa.me/5511999999999?text=Quero+aproveitar+o+Comprou+Dobrou!"
+            class="btn-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            👉 QUERO TESTAR O COMPROU DOBROU
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== BRAND ======================== -->
+    <section class="sec-brand fade-in" aria-labelledby="brand-title">
+      <div class="brand-inner">
+        <p class="section-label">🐺 Aprovado por quem entende de bicho</p>
+        <h2 class="section-title" id="brand-title">
+          PRODUTO RAIZ,<br>
+          <em>PRO INSTINTO DO CACHORRO</em>
+        </h2>
+
+        <p class="brand-desc">
+          Se é resistente, natural e aguenta pancada… é porque funciona de verdade.<br>
+          Nada de frescura de pet shop gourmet.
+        </p>
+
+        <div class="brand-tags" role="list">
+          <span class="brand-tag" role="listitem">💥 Mordida forte? Aguenta.</span>
+          <span class="brand-tag" role="listitem">⚡ Energia alta? Resolve.</span>
+          <span class="brand-tag" role="listitem">🌿 Natural raiz</span>
+          <span class="brand-tag" role="listitem">✔️ Sem química</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== PRODUCTS ======================== -->
+    <section class="sec-products fade-in" aria-labelledby="products-title">
+      <div class="products-inner">
+        <p class="section-label">⏳ Últimas unidades no Comprou Dobrou</p>
+        <h2 class="section-title" id="products-title">
+          ESCOLHA O<br>
+          <em>SEU OSSÃO</em>
+        </h2>
+        <p class="section-desc">
+          Cada um tem uma personalidade. Qual combina com o seu cão?
+        </p>
+
+        <div class="products-grid" role="list">
+        <article class="product-card destaque" role="listitem">
+          <div class="p-emoji" aria-hidden="true">🟠</div>
+          <img
+            src="images/Gigante (OGL)-34.png"
+            alt="Ossão Gigante Laranja — o mais brabo"
+            loading="lazy" width="105" height="105"
+          >
+          <h3>Gigante Laranja</h3>
+          <p>O mais brabo. Pra quem rosna de verdade.</p>
+        </article>
+
+        <article class="product-card" role="listitem">
+          <div class="p-emoji" aria-hidden="true">🌿</div>
+          <img
+            src="images/Gigante (OGC)-72.png"
+            alt="Ossão Gigante Cana — natural raiz"
+            loading="lazy" width="105" height="105"
+          >
+          <h3>Gigante Cana</h3>
+          <p>Natural raiz, sabor da terra.</p>
+        </article>
+
+        <article class="product-card" role="listitem">
+          <div class="p-emoji" aria-hidden="true">🪵</div>
+          <img
+            src="images/Gigante (OGM)-70.png"
+            alt="Ossão Gigante Madeira — textura real"
+            loading="lazy" width="105" height="105"
+          >
+          <h3>Gigante Madeira</h3>
+          <p>Textura real, satisfação garantida.</p>
+        </article>
+
+        <article class="product-card" role="listitem">
+          <div class="p-emoji" aria-hidden="true">🥩</div>
+          <img
+            src="images/Gigante (OGM)-70.png"
+            alt="Ossão sabor Carne — irresistível"
+            loading="lazy" width="105" height="105"
+          >
+          <h3>Sabor Carne</h3>
+          <p>Sabor irresistível que eles amam.</p>
+        </article>
+      </div>
+
+        <p class="promo-callout">🔥 LEVOU 1 → GANHA MAIS 1</p>
+
+        <div class="cta-wrap">
+          <a
+            href="https://wa.me/5511999999999?text=Quero+aproveitar+o+Comprou+Dobrou!"
+            class="btn-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            👉 GARANTIR MEU 2 POR 1 AGORA
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== URGENCY ======================== -->
+    <section class="sec-urgency fade-in" aria-labelledby="urgency-title">
+      <div class="urgency-inner">
+        <div class="timer-wrap">
+          <p class="timer-label">⚠️ Oferta expira em:</p>
+          <div class="timer" role="timer" aria-live="polite" aria-label="Contador regressivo da promoção">
+            <div class="timer-block">
+              <span class="timer-num" id="t-d">00</span>
+              <span class="timer-unit">dias</span>
+            </div>
+            <span class="timer-sep" aria-hidden="true">:</span>
+            <div class="timer-block">
+              <span class="timer-num" id="t-h">00</span>
+              <span class="timer-unit">horas</span>
+            </div>
+            <span class="timer-sep" aria-hidden="true">:</span>
+            <div class="timer-block">
+              <span class="timer-num" id="t-m">00</span>
+              <span class="timer-unit">min</span>
+            </div>
+            <span class="timer-sep" aria-hidden="true">:</span>
+            <div class="timer-block">
+              <span class="timer-num" id="t-s">00</span>
+              <span class="timer-unit">seg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="urgency-right">
+          <h2 class="section-title" id="urgency-title">
+            NÃO DEIXA<br>
+            <em>PRA DEPOIS</em>
+          </h2>
+
+          <div class="urgency-box" role="note">
+            <p>
+              ⚠️ Quando o estoque acabar, <strong>volta ao preço normal.</strong><br>
+              Você leva <strong>2 pelo preço de 1</strong> — só enquanto durar.
+            </p>
+          </div>
+
+          <div class="cta-wrap">
+            <a
+              href="https://wa.me/5511999999999?text=Quero+aproveitar+o+Comprou+Dobrou!"
+              class="btn-cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              👉 APROVEITAR PROMOÇÃO AGORA
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- ======================== STICKY CTA (mobile only) ======================== -->
+  <div class="sticky-cta" role="complementary" aria-label="Botão de oferta fixo">
+    <a
+      href="https://wa.me/5511999999999?text=Quero+aproveitar+o+Comprou+Dobrou!"
+      class="btn-cta"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      🔥 COMPROU DOBROU — GARANTIR AGORA
+    </a>
+  </div>
+
+</div><!-- /#bb-cd -->
+
+<script>
+(function () {
+  'use strict';
+
+  var ROOT = document.getElementById('bb-cd');
+  if (!ROOT) return;
+
+  // ===== FADE-IN ON SCROLL =====
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  ROOT.querySelectorAll('.fade-in').forEach(function (el) { io.observe(el); });
+
+  // ===== COUNTDOWN TIMER =====
+  // Data de expiração definida pela variável BB_EXPIRES no topo do snippet.
+  // Formato aceito: qualquer string válida para new Date() — ex: '2026-05-10T23:59:59'
+  var expires = (typeof BB_EXPIRES !== 'undefined' && BB_EXPIRES)
+    ? new Date(BB_EXPIRES).getTime()
+    : Date.now() + 72 * 3600000; // fallback: 72 h a partir de agora
+
+  var tD = ROOT.querySelector('#t-d');
+  var tH = ROOT.querySelector('#t-h');
+  var tM = ROOT.querySelector('#t-m');
+  var tS = ROOT.querySelector('#t-s');
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+
+  function tick() {
+    var diff = Math.max(0, expires - Date.now());
+    if (tD) tD.textContent = pad(Math.floor(diff / 86400000));
+    if (tH) tH.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+    if (tM) tM.textContent = pad(Math.floor((diff % 3600000) / 60000));
+    if (tS) tS.textContent = pad(Math.floor((diff % 60000) / 1000));
+    if (diff > 0) setTimeout(tick, 1000);
+  }
+
+  tick();
+
+  // ===== DOM DO SITE PAI =====
+  $(function () {
+    $('.caixa-sombreada > div').unwrap().unwrap().unwrap().unwrap();
+    $('#corpo .breadcrumbs, h1').remove();
+  });
+
+}());
+</script>
